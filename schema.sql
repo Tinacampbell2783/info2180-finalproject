@@ -37,3 +37,14 @@ CREATE TABLE notes (
     FOREIGN KEY (contact_id) REFERENCES contacts(id),
     FOREIGN KEY (created_by) REFERENCES users(id)
 );
+
+-- Insert default admin user with password: password123
+INSERT INTO users (firstname, lastname, password, email, role, created_at) 
+VALUES (
+    'Admin', 
+    'User', 
+    '$2y$10$zApJcqhjGt7/r4Gri4H6EekvArblu54vjHLGmo/jR5CHMJ3PxHAou',
+    'admin@project2.com', 
+    'Admin', 
+    NOW()
+);

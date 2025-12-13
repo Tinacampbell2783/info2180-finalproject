@@ -2,7 +2,7 @@
 $host = 'localhost';
 $db   = 'dolphin_crm';
 $user = 'root';
-$pass = ''; // XAMPP default
+$pass = ''; 
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$db;charset=utf8mb4", $user, $pass);
