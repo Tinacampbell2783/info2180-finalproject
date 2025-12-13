@@ -48,7 +48,9 @@ function loadContacts(filter) {
             data.forEach(c => {
                 output += `
                     <div class="contact-card">
-                        <strong>${c.title} ${c.firstname} ${c.lastname}</strong><br>
+                        <a href="contact.php?id=${c.id}">
+                            <strong>${c.title} ${c.firstname} ${c.lastname}</strong>
+                        </a><br>
                         Email: ${c.email}<br>
                         Company: ${c.company}<br>
                         Type: ${c.type}<br>
