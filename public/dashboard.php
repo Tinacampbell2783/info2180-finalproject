@@ -13,7 +13,6 @@ require '../includes/db.php';
 <div class="nav">
   <h2>Dolphin CRM</h2>
   <div class="nav-links">
-    <a href="new_contact.php">Add Contact</a>
     <a href="logout.php">Logout</a>
   </div>
 </div>

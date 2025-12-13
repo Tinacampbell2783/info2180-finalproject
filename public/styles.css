@@ -16,7 +16,7 @@
 
 body {
   margin: 0;
-  font-family: 'Segoe UI', Tahoma, sans-serif;
+  font-family: "Times New Roman", Times, serif;
   background: var(--bg);
   color: var(--text);
 }
@@ -207,5 +207,46 @@ select:focus {
 /* ===== NOTES CONTAINER ===== */
 .notes-container {
   margin-top: 30px;
+}
+/* ===== LOGIN PAGE ===== */
+.login-wrapper {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-card {
+  background: var(--card);
+  padding: 30px;
+  width: 560px;
+  border-radius: 19px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.login-card h2 {
+  margin-bottom: 50px;
+}
+
+.login-card input {
+  width: 100%;
+  margin-bottom: 29px;
+}
+
+.login-card button {
+  width: 100%;
+}
+
+.login-error {
+  color: red;
+  margin-top: 10px;
+}
+
+footer {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 15px;
 }
 
