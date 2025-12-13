@@ -7,9 +7,11 @@ if (!$contact_id) {
     die("Contact not found");
 }
 
-// Fetch contact details
+/* Fetch contact details */
 $stmt = $pdo->prepare("
-    SELECT c.*, u.firstname AS assigned_first, u.lastname AS assigned_last
+    SELECT c.*, 
+           u.firstname AS assigned_first, 
+           u.lastname AS assigned_last
     FROM contacts c
     LEFT JOIN users u ON c.assigned_to = u.id
     WHERE c.id = ?
@@ -25,92 +27,138 @@ if (!$contact) {
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Contact Details</title>
-    <style>
-        body { font-family: Arial, sans-serif; }
-        .note { border: 1px solid #ddd; padding: 10px; margin: 10px 0; }
-    </style>
+  <title>Contact Details</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<a href="dashboard.php">← Back to Dashboard</a>
+<div class="nav">
+  <h2>Dolphin CRM</h2>
+  <div class="nav-links">
+    <a href="dashboard.php">Home</a>
+    <a href="logout.php">Logout</a>
+  </div>
+</div>
 
-<h2><?= htmlspecialchars($contact['title'].' '.$contact['firstname'].' '.$contact['lastname']) ?></h2>
+<div class="container">
 
-<p><strong>Email:</strong> <?= htmlspecialchars($contact['email']) ?></p>
-<p><strong>Company:</strong> <?= htmlspecialchars($contact['company']) ?></p>
-<p><strong>Type:</strong> <?= htmlspecialchars($contact['type']) ?></p>
-<p><strong>Assigned To:</strong>
-    <?= $contact['assigned_first']
-        ? htmlspecialchars($contact['assigned_first'].' '.$contact['assigned_last'])
-        : 'Unassigned' ?>
-</p>
+  <a href="dashboard.php">← Back to Dashboard</a>
 
-<hr>
-<button id="assignBtn">Assign to Me</button>
+  <div class="contact-details">
 
-<h3>Notes</h3>
-<div id="notes"></div>
+    <!-- HEADER -->
+    <div class="contact-header">
+      <div>
+        <h2>
+          <?= htmlspecialchars($contact['title'].' '.$contact['firstname'].' '.$contact['lastname']) ?>
+        </h2>
+        <small>
+          Created on <?= date("F j, Y", strtotime($contact['created_at'])) ?>
+        </small>
+      </div>
 
-<form id="noteForm">
-    <textarea name="comment" required></textarea><br><br>
-    <button type="submit">Add Note</button>
-</form>
+      <div class="actions">
+        <button id="assignBtn">Assign to me</button>
+      </div>
+    </div>
+
+    <!-- INFO GRID -->
+    <div class="info-grid">
+      <div class="info-box">
+        <strong>Email</strong><br>
+        <?= htmlspecialchars($contact['email']) ?>
+      </div>
+
+      <div class="info-box">
+        <strong>Telephone</strong><br>
+        <?= htmlspecialchars($contact['telephone'] ?? '') ?>
+      </div>
+
+      <div class="info-box">
+        <strong>Company</strong><br>
+        <?= htmlspecialchars($contact['company'] ?? '') ?>
+      </div>
+
+      <div class="info-box">
+        <strong>Assigned To</strong><br>
+        <?= $contact['assigned_first']
+          ? htmlspecialchars($contact['assigned_first'].' '.$contact['assigned_last'])
+          : 'Unassigned' ?>
+      </div>
+    </div>
+
+    <!-- NOTES -->
+    <div class="notes-container">
+      <h3>Notes</h3>
+
+      <div id="notes"></div>
+
+      <form id="noteForm">
+        <textarea name="comment" placeholder="Add a note about this contact" required></textarea>
+        <button type="submit">Add Note</button>
+      </form>
+    </div>
+
+  </div>
+</div>
 
 <script>
 function loadNotes() {
-    fetch("../api/get_notes.php?contact_id=<?= $contact_id ?>")
-        .then(res => res.json())
-        .then(data => {
-            let output = "";
-            if (data.length === 0) {
-                output = "<p>No notes yet.</p>";
-            } else {
-                data.forEach(n => {
-                    output += `
-                        <div class="note">
-                            <strong>${n.firstname} ${n.lastname}</strong><br>
-                            ${n.comment}<br>
-                            <small>${n.created_at}</small>
-                        </div>
-                    `;
-                });
-            }
-            document.getElementById("notes").innerHTML = output;
+  fetch("../api/get_notes.php?contact_id=<?= $contact_id ?>")
+    .then(res => res.json())
+    .then(data => {
+      let output = "";
+
+      if (data.length === 0) {
+        output = "<p>No notes yet.</p>";
+      } else {
+        data.forEach(n => {
+          output += `
+            <div class="note">
+              <strong>${n.firstname} ${n.lastname}</strong><br>
+              ${n.comment}<br>
+              <small>${n.created_at}</small>
+            </div>
+          `;
         });
+      }
+
+      document.getElementById("notes").innerHTML = output;
+    });
 }
 
 document.getElementById("noteForm").addEventListener("submit", function(e) {
-    e.preventDefault();
+  e.preventDefault();
 
-    fetch("../api/add_note.php", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            contact_id: <?= $contact_id ?>,
-            comment: this.comment.value
-        })
+  fetch("../api/add_note.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contact_id: <?= $contact_id ?>,
+      comment: this.comment.value
     })
-    .then(res => res.json())
-    .then(() => {
-        this.reset();
-        loadNotes();
-    });
+  })
+  .then(res => res.json())
+  .then(() => {
+    this.reset();
+    loadNotes();
+  });
 });
+
 document.getElementById("assignBtn").addEventListener("click", function () {
-    fetch("../api/assign_contact.php", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            contact_id: <?= $contact_id ?>
-        })
+  fetch("../api/assign_contact.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contact_id: <?= $contact_id ?>
     })
-    .then(res => res.json())
-    .then(data => {
-        if (data.success) {
-            location.reload();
-        }
-    });
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      location.reload();
+    }
+  });
 });
 
 loadNotes();

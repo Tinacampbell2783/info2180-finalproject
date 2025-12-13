@@ -1,48 +1,112 @@
 <?php
 require '../includes/auth.php';
 require '../includes/db.php';
-?>
 
+/* Get users for Assigned To dropdown */
+$stmt = $pdo->query("SELECT id, firstname, lastname FROM users");
+$users = $stmt->fetchAll(PDO::FETCH_ASSOC);
+?>
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Create Contact</title>
+  <title>New Contact</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<h2>Create New Contact</h2>
+<div class="nav">
+  <h2>Dolphin CRM</h2>
+  <div class="nav-links">
+    <a href="dashboard.php">Home</a>
+    <a href="logout.php">Logout</a>
+  </div>
+</div>
 
-<form id="contactForm">
-  <input type="text" name="title" placeholder="Title" required><br><br>
-  <input type="text" name="firstname" placeholder="First Name" required><br><br>
-  <input type="text" name="lastname" placeholder="Last Name" required><br><br>
-  <input type="email" name="email" placeholder="Email" required><br><br>
-  <input type="text" name="telephone" placeholder="Telephone"><br><br>
-  <input type="text" name="company" placeholder="Company"><br><br>
+<div class="container">
 
-  <select name="type">
-    <option value="Sales Lead">Sales Lead</option>
-    <option value="Support">Support</option>
-  </select><br><br>
+  <h2>New Contact</h2>
 
-  <button type="submit">Save</button>
-</form>
+  <div class="contact-details">
 
-<p id="msg"></p>
+    <form id="contactForm">
+
+      <label>Title</label>
+      <select name="title">
+        <option>Mr</option>
+        <option>Ms</option>
+        <option>Mrs</option>
+        <option>Dr</option>
+      </select>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+        <div>
+          <label>First Name</label>
+          <input type="text" name="firstname" required>
+        </div>
+
+        <div>
+          <label>Last Name</label>
+          <input type="text" name="lastname" required>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+        <div>
+          <label>Email</label>
+          <input type="email" name="email" required>
+        </div>
+
+        <div>
+          <label>Telephone</label>
+          <input type="text" name="telephone">
+        </div>
+      </div>
+
+      <label>Company</label>
+      <input type="text" name="company">
+
+      <label>Type</label>
+      <select name="type">
+        <option>Sales Lead</option>
+        <option>Support</option>
+      </select>
+
+      <label>Assigned To</label>
+      <select name="assigned_to">
+        <?php foreach ($users as $u): ?>
+          <option value="<?= $u['id'] ?>">
+            <?= htmlspecialchars($u['firstname'].' '.$u['lastname']) ?>
+          </option>
+        <?php endforeach; ?>
+      </select>
+
+      <div style="text-align:right; margin-top:20px;">
+        <button type="submit">Save</button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
 
 <script>
 document.getElementById("contactForm").addEventListener("submit", function(e) {
   e.preventDefault();
 
+  const formData = Object.fromEntries(new FormData(this));
+
   fetch("../api/create_contact.php", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(Object.fromEntries(new FormData(this)))
+    body: JSON.stringify(formData)
   })
   .then(res => res.json())
   .then(data => {
-    document.getElementById("msg").textContent =
-      data.success ? "Contact created!" : data.message;
+    if (data.success) {
+      window.location.href = "dashboard.php";
+    } else {
+      alert("Error creating contact");
+    }
   });
 });
 </script>
