@@ -47,6 +47,7 @@ if (!$contact) {
 </p>
 
 <hr>
+<button id="assignBtn">Assign to Me</button>
 
 <h3>Notes</h3>
 <div id="notes"></div>
@@ -94,6 +95,21 @@ document.getElementById("noteForm").addEventListener("submit", function(e) {
     .then(() => {
         this.reset();
         loadNotes();
+    });
+});
+document.getElementById("assignBtn").addEventListener("click", function () {
+    fetch("../api/assign_contact.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            contact_id: <?= $contact_id ?>
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        }
     });
 });
 
