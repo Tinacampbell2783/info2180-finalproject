@@ -8,7 +8,8 @@ CREATE TABLE users (
     password VARCHAR(255) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
     role VARCHAR(20) NOT NULL,
-    created_at DATETIME NOT NULL
+    created_at created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+
 );
 
 CREATE TABLE contacts (
@@ -22,8 +23,8 @@ CREATE TABLE contacts (
     type VARCHAR(20) NOT NULL,
     assigned_to INT,
     created_by INT NOT NULL,
-    created_at DATETIME NOT NULL,
-    updated_at DATETIME NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP, 
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP ,
     FOREIGN KEY (assigned_to) REFERENCES users(id),
     FOREIGN KEY (created_by) REFERENCES users(id)
 );

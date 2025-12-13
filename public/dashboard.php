@@ -22,6 +22,8 @@ require '../includes/db.php';
 
 <div class="nav">
     <h2>Dolphin CRM Dashboard</h2>
+    <a href="new_contact.php"style="color:white;">Add Contact</a>
+    <a href="logout.php" style="color:white; float:right;">Logout</a>
     <p>Welcome, <?php echo htmlspecialchars($_SESSION['firstname'] ?? 'User'); ?> </p>
 </div>
 
@@ -65,4 +67,3 @@ loadContacts('all');
 
 </body>
 </html>
-?>
