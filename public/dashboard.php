@@ -13,18 +13,28 @@ require '../includes/db.php';
 <div class="nav">
   <h2>Dolphin CRM</h2>
   <div class="nav-links">
+    <?php if ($_SESSION['role'] === 'Admin'): ?>
+      <a href="users.php">Users</a>
+    <?php endif; ?>
     <a href="logout.php">Logout</a>
   </div>
 </div>
+
 
 <div class="container">
 
 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
   <h2>Dashboard</h2>
-  <a href="new_contact.php">
-    <button>Add Contact</button>
-  </a>
+
+  <div class="action-buttons">
+    <?php if ($_SESSION['role'] === 'Admin'): ?>
+      <a href="new_user.php" class="btn secondary">Add User</a>
+    <?php endif; ?>
+    <a href="new_contact.php" class="btn primary">Add Contact</a>
+  </div>
 </div>
+
+
 
   <div class="filters" style="margin-bottom:20px;">
   <strong>Filter by:</strong>

@@ -1,15 +1,22 @@
+/* ======================================================
+   GLOBAL THEME VARIABLES
+   Defines the color scheme used throughout the system
+   ====================================================== */
 :root {
-  --primary: #4a1bb9;       
-  --primary-dark: #270563;
-  --secondary: #44bbeeab;     
-  --bg: hsl(0, 0%, 100%);
-  --card: #ffffff;
-  --text: #111827;
-  --muted: #000308;
-  --nav: #1f2937;
+  --primary: #4a1bb9;            /* Lilac primary action color */
+  --primary-dark: #270563;       /* Hover state for primary buttons */
+  --secondary: #44bbeeab;        /* Sky blue accent color */
+  --bg: #ffffff;                 /* Page background */
+  --card: #ffffff;               /* Card / container background */
+  --text: #111827;               /* Primary text color */
+  --muted: #000308;              /* Muted text (labels, timestamps) */
+  --nav: #1f2937;                /* Navigation bar background */
 }
 
-/* ===== RESET ===== */
+/* ======================================================
+   RESET & BASE STYLES
+   Ensures consistent sizing and typography
+   ====================================================== */
 * {
   box-sizing: border-box;
 }
@@ -21,7 +28,10 @@ body {
   color: var(--text);
 }
 
-/* ===== NAVBAR ===== */
+/* ======================================================
+   NAVIGATION BAR
+   Top navigation used across all pages
+   ====================================================== */
 .nav {
   background: var(--nav);
   color: rgb(148, 194, 236);
@@ -40,31 +50,57 @@ body {
   color: white;
   margin-left: 20px;
   font-weight: 500;
+  text-decoration: none;
 }
 
-/* ===== LAYOUT ===== */
+/* ======================================================
+   MAIN LAYOUT CONTAINER
+   Centers content and controls max width
+   ====================================================== */
 .container {
   max-width: 1100px;
   margin: 30px auto;
   padding: 0 20px;
 }
 
-/* ===== BUTTONS ===== */
-button {
+/* ======================================================
+   BUTTONS (GLOBAL)
+   Used for actions such as Add, Save, Login
+   ====================================================== */
+button,
+.btn {
   background: var(--primary);
-  color: #fffdfd;
+  color: #ffffff;
   border: none;
   padding: 10px 16px;
   border-radius: 8px;
   cursor: pointer;
   font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
 }
 
-button:hover {
+button:hover,
+.btn:hover {
   background: var(--primary-dark);
 }
 
-/* ===== FILTER BUTTONS ===== */
+/* Secondary button variant */
+.btn.secondary {
+  background: #e9e7ff;
+  color: var(--primary);
+}
+
+/* Button grouping (Dashboard actions) */
+.action-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+/* ======================================================
+   FILTER BUTTONS (Dashboard)
+   Used for contact filtering
+   ====================================================== */
 .filters button {
   background: #e9e7ff;
   color: var(--primary);
@@ -75,7 +111,10 @@ button:hover {
   background: #b6acdf;
 }
 
-/* ===== TABLE STYLE (Dashboard + Users) ===== */
+/* ======================================================
+   TABLE STYLES
+   Used for Dashboard and Users list
+   ====================================================== */
 .table {
   width: 100%;
   border-collapse: collapse;
@@ -83,6 +122,7 @@ button:hover {
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  margin-top: 15px;
 }
 
 .table th,
@@ -98,7 +138,15 @@ button:hover {
   color: var(--muted);
 }
 
-/* ===== TAGS ===== */
+/* Hover feedback for rows */
+.table tbody tr:hover {
+  background: #f9f8ff;
+}
+
+/* ======================================================
+   STATUS TAGS
+   Used to identify Sales Lead vs Support
+   ====================================================== */
 .tag {
   padding: 5px 10px;
   border-radius: 999px;
@@ -116,16 +164,11 @@ button:hover {
   color: var(--secondary);
 }
 
-/* ===== CONTACT CARD ===== */
-.contact-card {
-  background: var(--card);
-  padding: 18px;
-  border-radius: 12px;
-  margin-bottom: 15px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-}
-
-/* ===== CONTACT DETAILS ===== */
+/* ======================================================
+   CARD & DETAIL CONTAINERS
+   Used for contact details and forms
+   ====================================================== */
+.contact-card,
 .contact-details {
   background: var(--card);
   padding: 25px;
@@ -133,7 +176,46 @@ button:hover {
   box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
-/* ===== NOTES ===== */
+/* ======================================================
+   CONTACT DETAILS HEADER
+   Displays name and actions
+   ====================================================== */
+.contact-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.contact-header h2 {
+  margin: 0;
+}
+
+/* ======================================================
+   GRID LAYOUT FOR FORMS & DETAILS
+   Used for two-column layouts
+   ====================================================== */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.info-box {
+  background: #f9fafb;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* ======================================================
+   NOTES SECTION
+   ====================================================== */
+.notes-container {
+  margin-top: 30px;
+}
+
 .note {
   background: #f8f7ff;
   border-left: 4px solid var(--primary);
@@ -146,7 +228,9 @@ button:hover {
   color: var(--muted);
 }
 
-/* ===== FORMS ===== */
+/* ======================================================
+   FORM ELEMENTS
+   ====================================================== */
 input,
 select,
 textarea {
@@ -164,51 +248,9 @@ select:focus {
   border-color: var(--primary);
 }
 
-/* ===== CONTACT HEADER ===== */
-.contact-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.contact-header h2 {
-  margin: 0;
-}
-
-/* ===== ACTION BUTTONS ===== */
-.actions button {
-  margin-left: 10px;
-}
-
-.actions .secondary {
-  background: var(--secondary);
-}
-
-.actions .secondary:hover {
-  background: #0ea5e9;
-}
-
-/* ===== INFO GRID ===== */
-.info-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-bottom: 20px;
-}
-
-.info-box {
-  background: #f9fafb;
-  padding: 12px;
-  border-radius: 8px;
-  font-size: 14px;
-}
-
-/* ===== NOTES CONTAINER ===== */
-.notes-container {
-  margin-top: 30px;
-}
-/* ===== LOGIN PAGE ===== */
+/* ======================================================
+   LOGIN PAGE
+   ====================================================== */
 .login-wrapper {
   min-height: calc(100vh - 60px);
   display: flex;
@@ -230,7 +272,6 @@ select:focus {
 }
 
 .login-card input {
-  width: 100%;
   margin-bottom: 29px;
 }
 
@@ -243,10 +284,12 @@ select:focus {
   margin-top: 10px;
 }
 
+/* ======================================================
+   FOOTER
+   ====================================================== */
 footer {
   text-align: center;
   font-size: 13px;
   color: var(--muted);
   margin-bottom: 15px;
 }
-
