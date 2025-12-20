@@ -24,25 +24,25 @@
 ## Features Implemented
 
 ### User Management
-- ✅ Secure authentication with password hashing (bcrypt)
-- ✅ Session-based login system
-- ✅ Role-based access control (Admin/Member)
-- ✅ Admin-only user creation
+-  Secure authentication with password hashing (bcrypt)
+-  Session-based login system
+-  Role-based access control (Admin/Member)
+-  Admin-only user creation
 
 ### Contact Management
-- ✅ Add new contacts with full details
-- ✅ View all contacts in dashboard
-- ✅ Filter contacts by type (Sales Lead/Support)
-- ✅ Filter contacts assigned to current user
-- ✅ Assign contacts to team members
+- Add new contacts with full details
+- View all contacts in dashboard
+- Filter contacts by type (Sales Lead/Support)
+- Filter contacts assigned to current user
+- Assign contacts to team members
 
 ### Notes System
-- ✅ Add notes to contacts
-- ✅ View note history with timestamps
-- ✅ Track who created each note
+- Add notes to contacts
+- View note history with timestamps
+- Track who created each note
 
 ### Dashboard
-- ✅ Responsive contact list view
-- ✅ Quick filter buttons
-- ✅ Contact type indicators
-- ✅ Assignment information
+- Responsive contact list view
+- Quick filter buttons
+- Contact type indicators
+- Assignment information
