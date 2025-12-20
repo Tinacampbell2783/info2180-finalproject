@@ -30,6 +30,15 @@ if ($_SESSION['role'] !== 'Admin') {
 
 <h2>Create New User</h2>
 
+<a href="dashboard.php" style="
+  display: inline-block;
+  margin-bottom: 20px;
+  text-decoration: none;
+  color: #4a1bb9;
+  font-weight: 600;
+">
+  ← Back to Dashboard
+</a>
 <div class="form-container">
     <form id="userForm">
         <input type="text" id="firstname" placeholder="First Name" required>

@@ -17,8 +17,8 @@
     <h2>Login</h2>
 
     <form id="loginForm" action="javascript:void(0);">
-      <input type="email" name="email" placeholder="Email address" required>
-      <input type="password" name="password" placeholder="Password" required>
+      <input type="email" name="email" placeholder="Email address" autocomplete="email" required>
+      <input type="password" name="password" placeholder="Password" autocomplete="current-password" required>
       <button type="submit">Login</button>
     </form>
 
@@ -46,10 +46,10 @@ document.getElementById("loginForm").addEventListener("submit", function (e) {
     if (response.success) {
       window.location.href = "dashboard.php";
     } else {
-      document.getElementById("error").innerText = "Invalid credentials";
+      document.getElementById("error").innerText = response.message || "Invalid credentials";
     }
   })
-  .catch(() => {
+  .catch(err => {
     document.getElementById("error").innerText = "Login error";
   });
 });
